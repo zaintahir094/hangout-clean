@@ -615,7 +615,7 @@
   .switch input:checked ~ .knob{transform:translateX(20px);}
 
   .calc-result{
-    background:rgba(255,255,255,0.94); color:var(--ink); border-radius:20px 20px 20px 6px; padding:26px 24px;
+    background:rgba(255,255,255,0.94); color:var(--ink); border-radius:20px; padding:26px 24px;
     position:sticky; top:100px; box-shadow:0 30px 60px -22px rgba(0,0,0,0.55);
   }
   .calc-result .eyebrow{color:var(--sage);}
