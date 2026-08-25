@@ -1120,11 +1120,18 @@
 
     /* Services */
     .services-grid{grid-template-columns:1fr 1fr;}
-    .filter-tabs{justify-content:flex-start; overflow-x:auto; flex-wrap:nowrap; padding-bottom:4px; padding-left:16px; padding-right:16px; scrollbar-width:none; margin:0 -16px; scroll-padding-left:16px;}
+    .filter-tabs{
+      justify-content:flex-start;
+      overflow-x:auto;
+      flex-wrap:nowrap;
+      padding:4px 0 8px 0;
+      margin-bottom:24px;
+      scrollbar-width:none;
+      gap:8px;
+    }
     .filter-tabs::-webkit-scrollbar{display:none;}
     .filter-tab{flex-shrink:0;}
-    /* Ensure first tab always starts visible */
-    .filter-tabs .filter-tab:first-child{scroll-snap-align:start;}
+    .filter-tabs .filter-tab:first-child{margin-left:0;}
 
     /* Gallery */
     .gallery-grid{
