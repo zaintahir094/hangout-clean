@@ -966,7 +966,7 @@
 
   /* ---------- Social proof / review ---------- */
   .proof{background:linear-gradient(160deg, var(--bg-dark), var(--bg-dark-2)); color:var(--cream); border-radius:26px; padding:clamp(32px,5vw,54px); display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; position:relative; overflow:hidden;}
-  .proof::after{content:''; position:absolute; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(62,143,166,0.35), transparent 70%); top:-100px; right:-80px; pointer-events:none;}
+  .proof::after{content:''; position:absolute; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(62,143,166,0.25), transparent 70%); top:-80px; right:-80px; pointer-events:none;}
   .proof-left h2{color:#fff; font-size:1.7rem; margin-bottom:10px; position:relative;}
   .proof-left p{color:rgba(245,249,252,0.72); max-width:420px; position:relative;}
   .proof-stats{display:flex; gap:32px; margin-top:22px; flex-wrap:wrap; position:relative;}
