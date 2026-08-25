@@ -295,6 +295,10 @@ document.querySelectorAll('.faq-item').forEach((item) => {
   const cards = document.querySelectorAll('.service-card[data-category]');
   if (!tabs.length) return;
 
+  // Scroll tabs to start so "All services" is visible
+  const tabContainer = document.querySelector('.filter-tabs');
+  if (tabContainer) tabContainer.scrollLeft = 0;
+
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       tabs.forEach((t) => t.classList.remove('active'));
