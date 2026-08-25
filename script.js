@@ -208,36 +208,64 @@ document.querySelectorAll('.faq-item').forEach((item) => {
 
 
 /* ----------------------------------------------------------
-   7. TESTIMONIAL CAROUSEL — 3-card slide
+   7. TESTIMONIAL CAROUSEL — 3-card slide with mobile swipe
    ---------------------------------------------------------- */
 (function () {
-  const track = document.getElementById('testiTrack');
-  const prev  = document.getElementById('testiPrev');
-  const next  = document.getElementById('testiNext');
-  const dots  = document.querySelectorAll('#testiDots .dot-item');
+  const track    = document.getElementById('testiTrack');
+  const prev     = document.getElementById('testiPrev');
+  const next     = document.getElementById('testiNext');
+  const prevMob  = document.getElementById('testiPrevMob');
+  const nextMob  = document.getElementById('testiNextMob');
+  const dots     = document.querySelectorAll('#testiDots .dot-item');
+  const mobNavs  = document.querySelectorAll('.rc-mob-nav');
   if (!track) return;
 
   const cards = track.querySelectorAll('.testi-card');
   const total = cards.length;
   let current = 0;
 
-  function getVisible() {
-    return window.innerWidth <= 760 ? 1 : 3;
-  }
+  function isMobile() { return window.innerWidth <= 760; }
+
+  function getVisible() { return isMobile() ? 1 : 3; }
 
   function update() {
     const visible = getVisible();
     const maxIdx  = total - visible;
     if (current > maxIdx) current = maxIdx;
+    if (current < 0) current = 0;
     const pct = (100 / visible) * current;
     track.style.transform = `translateX(-${pct}%)`;
     dots.forEach((d, i) => d.classList.toggle('active', i === current));
+
+    // show/hide mobile nav buttons
+    mobNavs.forEach(n => n.style.display = isMobile() ? 'flex' : 'none');
   }
 
-  if (prev) prev.addEventListener('click', () => { current = Math.max(0, current - 1); update(); });
-  if (next) next.addEventListener('click', () => { current = Math.min(total - getVisible(), current + 1); update(); });
+  function goNext() { current = Math.min(total - getVisible(), current + 1); update(); }
+  function goPrev() { current = Math.max(0, current - 1); update(); }
+
+  if (prev)    prev.addEventListener('click', goNext);
+  if (next)    next.addEventListener('click', goNext);
+  if (prevMob) prevMob.addEventListener('click', goPrev);
+  if (nextMob) nextMob.addEventListener('click', goNext);
+
+  // Correct prev/next wiring
+  if (prev) { prev.onclick = goPrev; }
+  if (next) { next.onclick = goNext; }
 
   dots.forEach((d, i) => d.addEventListener('click', () => { current = i; update(); }));
+
+  // Touch swipe
+  let touchStartX = 0;
+  const viewport = track.closest('.rc-viewport');
+  if (viewport) {
+    viewport.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive:true });
+    viewport.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) { diff > 0 ? goNext() : goPrev(); }
+    }, { passive:true });
+  }
+
   window.addEventListener('resize', update);
   update();
 })();

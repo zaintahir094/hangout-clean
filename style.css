@@ -1132,13 +1132,38 @@
     .gallery-grid::-webkit-scrollbar{display:none;}
     .gallery-grid > div{flex:0 0 78vw; scroll-snap-align:center;}
 
-    /* Reviews */
-    .reviews-header{flex-direction:column;}
-    .reviews-rating-summary{flex-direction:row; width:auto;}
-    .testi-track{grid-template-columns:repeat(4, 100%);}
-    .reviews-carousel{gap:10px;}
-    .rc-arrow{width:38px; height:38px;}
-    .reviews-footer{flex-wrap:wrap; gap:14px;}
+    /* Reviews — mobile */
+    .reviews-header{flex-direction:column; gap:16px;}
+    .reviews-rating-summary{width:100%;}
+    .reviews-carousel{
+      flex-direction:column; gap:16px;
+    }
+    .rc-arrow{ display:none; }
+    .rc-viewport{ width:100%; }
+    .testi-track{
+      grid-template-columns:repeat(4, 100%);
+      gap:0;
+    }
+    /* Touch swipe on mobile */
+    .rc-viewport{ overflow:hidden; touch-action:pan-y; }
+    /* Swipe nav row */
+    .reviews-footer{ margin-top:20px; }
+    /* Fix card size on mobile */
+    .testi-card{ padding:22px 18px 18px; }
+    .testi-quote{ font-size:15px; }
+    .testi-person strong{ font-size:0.85rem; white-space:nowrap; }
+
+    /* Show prev/next inside reviews-footer instead */
+    .reviews-footer .rc-mob-nav{ display:flex; gap:10px; }
+    .rc-mob-btn{
+      width:40px; height:40px; border-radius:50%;
+      background:rgba(255,255,255,0.08);
+      border:1.5px solid rgba(255,255,255,0.2);
+      color:#fff; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:background .2s ease;
+    }
+    .rc-mob-btn:hover{ background:rgba(255,255,255,0.18); }
 
     /* FAQ */
     .faq-layout{grid-template-columns:1fr; gap:28px;}
