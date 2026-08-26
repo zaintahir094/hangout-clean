@@ -642,6 +642,21 @@
   .gallery-cap{text-align:center; margin-top:10px; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--ink-soft);}
   .gallery-note{margin-top:26px; text-align:center; color:var(--ink-soft); font-size:0.85rem; font-style:italic;}
 
+  .gallery-nav{
+    display:none; /* shown only on mobile via media query */
+    align-items:center; justify-content:center;
+    gap:16px; margin-top:20px;
+  }
+  .gallery-nav-btn{
+    width:44px; height:44px; border-radius:50%;
+    border:1.5px solid var(--line); background:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; color:var(--ink);
+    transition:background .2s ease, border-color .2s ease;
+    box-shadow:0 2px 8px rgba(15,42,71,0.1);
+  }
+  .gallery-nav-btn:hover{ background:var(--bg-dark); border-color:var(--bg-dark); color:#fff; }
+
   /* ---------- Premium Work Gallery ---------- */
   .work-gallery-section{
     background:#fff;
@@ -675,6 +690,9 @@
     border-radius:20px;
     overflow:hidden;
     cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
     transition:transform .5s cubic-bezier(.2,.8,.3,1),
                 opacity .5s ease,
                 box-shadow .5s ease,
@@ -683,8 +701,9 @@
   }
   .wg-card img{
     width:100%; height:100%;
-    object-fit:cover; object-position:center;
+    object-fit:cover; object-position:50% 50%;
     display:block; pointer-events:none;
+    margin:0; padding:0;
     transition:transform .5s ease;
   }
   .wg-card:hover img{ transform:scale(1.05); }
