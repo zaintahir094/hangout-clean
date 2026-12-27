@@ -192,7 +192,27 @@ document.addEventListener('click', (e) => {
 
 
 /* ----------------------------------------------------------
-   6. FAQ ACCORDION
+   6. SERVICE DROPDOWN
+   ---------------------------------------------------------- */
+(function () {
+  const dropdown = document.querySelector('.nav-dropdown');
+  if (!dropdown) return;
+
+  document.addEventListener('click', (event) => {
+    if (!dropdown.contains(event.target)) dropdown.removeAttribute('open');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      dropdown.removeAttribute('open');
+      dropdown.querySelector('summary')?.focus();
+    }
+  });
+})();
+
+
+/* ----------------------------------------------------------
+   7. FAQ ACCORDION
    ---------------------------------------------------------- */
 document.querySelectorAll('.faq-item').forEach((item) => {
   const q = item.querySelector('.faq-q');
